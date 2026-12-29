@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}{% if settings_page %}Hesap Ayarları{% else %}Profilim{% endif %} – HazAI{% endblock %}
+
+{% block content %}
+<section class="account-layout" aria-labelledby="account-title">
+    <aside class="account-aside">
+        <p class="section-kicker">HAZAI HESABI</p>
+        <h1 id="account-title">{% if settings_page %}Hesap ayarları{% else %}Profilim{% endif %}</h1>
+        <p>Hesap bilgilerini görüntüle ve öğrenme profilini güncel tut.</p>
+        <nav class="account-navigation" aria-label="Hesap menüsü">
+            <a class="{% if not settings_page %}is-active{% endif %}" href="{{ url_for('profile_page') }}">Profilim</a>
+            <a class="{% if settings_page %}is-active{% endif %}" href="{{ url_for('account_settings_page') }}">Hesap ayarları</a>
+        </nav>
+        <div class="account-member-card">
+            <span class="account-avatar" aria-hidden="true">{{ g.user["first_name"][:1]|upper }}</span>
+            <span><strong>{{ g.user["first_name"] }} {{ g.user["last_name"] }}</strong><small>{{ g.user["email"] }}</small></span>
+        </div>
+    </aside>
+
+    <div class="account-panel">
+        <div class="auth-panel-heading">
+            <p class="section-kicker">{% if settings_page %}HESAP BİLGİLERİ{% else %}ÖĞRENME PROFİLİ{% endif %}</p>
+            <h2>{% if settings_page %}Bilgilerini düzenle{% else %}Hesap bilgilerin{% endif %}</h2>
+            <p>Hesabındaki ad, soyad ve e-posta bilgilerini buradan güncelleyebilirsin.</p>
+        </div>
+        {% if error %}<p class="form-message form-message-error" role="alert">{{ error }}</p>{% endif %}
+        {% if updated %}<p class="form-message form-message-success" role="status">Hesap bilgilerin güncellendi.</p>{% endif %}
+        <form class="auth-form account-form" method="post" action="{% if settings_page %}{{ url_for('account_settings_page') }}{% else %}{{ url_for('profile_page') }}{% endif %}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div class="auth-name-row">
+                <div class="form-field">
+                    <label for="first_name">Ad</label>
+                    <input class="form-control" id="first_name" name="first_name" type="text" value="{{ form_data.get('first_name', g.user['first_name']) if form_data else g.user['first_name'] }}" autocomplete="given-name" maxlength="80" required>
+                </div>
+                <div class="form-field">
+                    <label for="last_name">Soyad</label>
+                    <input class="form-control" id="last_name" name="last_name" type="text" value="{{ form_data.get('last_name', g.user['last_name']) if form_data else g.user['last_name'] }}" autocomplete="family-name" maxlength="80" required>
+                </div>
+            </div>
+            <div class="form-field">
+                <label for="email">E-posta adresi</label>
+                <input class="form-control" id="email" name="email" type="email" value="{{ form_data.get('email', g.user['email']) if form_data else g.user['email'] }}" autocomplete="email" maxlength="254" required>
+            </div>
+            <button class="button button-primary auth-submit" type="submit">Bilgileri kaydet <span aria-hidden="true">→</span></button>
+        </form>
+        <div class="account-meta">
+            <span>Hesap oluşturma tarihi</span>
+            <strong>{{ g.user["created_at"] }}</strong>
+        </div>
+        <a class="account-reset-link" href="{{ url_for('forgot_password_page') }}">Şifreni mi unuttun? Şifre sıfırlama bağlantısı iste.</a>
+    </div>
+</section>
+{% endblock %}

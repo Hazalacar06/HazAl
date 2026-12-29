@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}Öğrenme Merkezi – HazAI{% endblock %}
+
+{% block content %}
+    <section class="content-intro" aria-labelledby="contents-title">
+        <div class="content-intro-copy">
+            <p class="section-kicker">Güvenilir ve anlaşılır rehberler</p>
+            <h1 id="contents-title">Öğrenme Merkezi</h1>
+            <p class="page-description">Yapay zekâ dünyasının temel kavramlarından üretken araçlara kadar, merak ettiğin konularda anlaşılır içerikleri keşfet.</p>
+            <div class="library-summary">
+                <span class="library-summary-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M5 4.5h10a3 3 0 0 1 3 3v12H8a3 3 0 0 1-3-3v-12Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"></path>
+                        <path d="M8 8h7m-7 3.5h7m-7 3.5h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+                    </svg>
+                </span>
+                <span><strong>{{ contents|length }}</strong> öğrenme içeriği</span>
+            </div>
+        </div>
+
+        <div class="search-panel">
+            <div class="search-panel-heading">
+                <label for="content-search">Kütüphanede ara</label>
+                <img
+                    class="search-panel-art"
+                    src="{{ url_for('static', filename='library-network.svg') }}"
+                    alt=""
+                    aria-hidden="true"
+                >
+            </div>
+            <div class="search-control">
+                <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+                    <circle cx="10.8" cy="10.8" r="6.8" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+                    <path d="m16 16 4.2 4.2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"></path>
+                </svg>
+                <input id="content-search" name="q" type="search" autocomplete="off" placeholder="Bir konu başlığı ara…">
+                <button id="clear-search" type="button">Temizle</button>
+            </div>
+            <div class="category-filter-wrap">
+                <span class="filter-label">Konu alanı</span>
+                <div class="category-filters" role="group" aria-label="İçerik kategorileri">
+                    <button class="category-filter is-active" type="button" data-category="all" aria-pressed="true">
+                        Tümü <span>{{ contents|length }}</span>
+                    </button>
+                    {% for category in categories %}
+                        <button class="category-filter" type="button" data-category="{{ category }}" aria-pressed="false">
+                            {{ category }}
+                            <span>{{ contents|selectattr("category", "equalto", category)|list|length }}</span>
+                        </button>
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="results-meta">
+                <p id="result-count" aria-live="polite">{{ contents|length }} içerik gösteriliyor.</p>
+                <span id="active-filter-label">Tüm kategoriler</span>
+            </div>
+            <p class="empty-state" id="no-search-results" role="status" hidden>
+                <span class="empty-state-icon" aria-hidden="true">⌕</span>
+                Bu arama ve kategoriyle eşleşen içerik bulunamadı. Başka bir konu deneyebilirsin.
+            </p>
+        </div>
+    </section>
+
+    {% if contents %}
+        <section class="content-grid" aria-label="İçerik kartları">
+            {% for content in contents %}
+                <article class="content-card" id="content-{{ content['id'] }}" data-category="{{ content['category'] }}" tabindex="-1">
+                    <div class="card-topline">
+                        <span class="topic-mark topic-mark-{{ loop.index % 4 }}" aria-hidden="true">
+                            <svg focusable="false" viewBox="0 0 32 32">
+                                <path d="M16 4v5m0 14v5M4 16h5m14 0h5M7.5 7.5l3.6 3.6m9.8 9.8 3.6 3.6m0-17-3.6 3.6m-9.8 9.8-3.6 3.6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path>
+                                <circle cx="16" cy="16" r="5" fill="none" stroke="currentColor" stroke-width="2"></circle>
+                            </svg>
+                        </span>
+                        <span class="content-tag">{{ content["category"] }}</span>
+                        <span class="card-index">{{ "%02d"|format(loop.index) }}</span>
+                    </div>
+                    <h2>{{ content["title"] }}</h2>
+                    <p class="card-description">{{ content["description"] }}</p>
+                    <div class="card-detail">
+                        <span>Öne çıkan bilgi</span>
+                        <p>{{ content["info"] }}</p>
+                    </div>
+                </article>
+            {% endfor %}
+        </section>
+    {% else %}
+        <p class="empty-state empty-state-full" id="empty-content-list">
+            <span class="empty-state-icon" aria-hidden="true">✧</span>
+            Henüz içerik eklenmemiş. İlk öğrenme notunu ekleyerek kütüphaneyi başlatabilirsin.
+        </p>
+    {% endif %}
+{% endblock %}

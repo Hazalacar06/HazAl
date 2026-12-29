@@ -1,0 +1,173 @@
+{% extends "base.html" %}
+
+{% block title %}Hakkımızda – HazAI{% endblock %}
+
+{% block content %}
+    <section class="about-hero" aria-labelledby="about-title">
+        <div class="about-hero-copy">
+            <p class="section-kicker">HazAI'nin hikâyesi</p>
+            <h1 id="about-title">Yapay zekâyı <span>anlayarak öğren.</span></h1>
+            <p>Teknoloji hızla değişirken doğru bilgiye ulaşmak ve onu bilinçli kullanmak her zamankinden daha önemli. HazAI, öğrenmeye başlamak için sade ve güvenilir bir alan sunar.</p>
+            <div class="about-hero-tags" aria-label="HazAI öğrenme odağı">
+                <span>Temel kavramlar</span>
+                <span>Günlük kullanım</span>
+                <span>Bilinçli öğrenme</span>
+            </div>
+        </div>
+        <div class="about-visual" aria-hidden="true">
+            <svg viewBox="0 0 360 320" role="presentation">
+                <defs>
+                    <linearGradient id="about-line-gradient" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#b6a8ff"></stop>
+                        <stop offset="1" stop-color="#55d5e7"></stop>
+                    </linearGradient>
+                    <linearGradient id="about-panel-gradient" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#9586ff" stop-opacity=".38"></stop>
+                        <stop offset="1" stop-color="#38c8e8" stop-opacity=".1"></stop>
+                    </linearGradient>
+                </defs>
+                <circle cx="181" cy="158" r="127" fill="none" stroke="#d3d5ff" stroke-opacity=".14"></circle>
+                <ellipse cx="181" cy="158" rx="155" ry="65" fill="none" stroke="#8bdde7" stroke-opacity=".3" transform="rotate(-28 181 158)"></ellipse>
+                <path d="m65 98 67 34 48-38 62 54 54-22M72 220l69-31 45 42 57-47 55 29" fill="none" stroke="url(#about-line-gradient)" stroke-opacity=".7" stroke-width="1.5"></path>
+                <g fill="#b9afff" stroke="#171b3a" stroke-width="4">
+                    <circle cx="65" cy="98" r="6"></circle>
+                    <circle cx="132" cy="132" r="7"></circle>
+                    <circle cx="180" cy="94" r="6"></circle>
+                    <circle cx="242" cy="148" r="7"></circle>
+                    <circle cx="296" cy="126" r="6"></circle>
+                    <circle cx="72" cy="220" r="6"></circle>
+                    <circle cx="141" cy="189" r="7"></circle>
+                    <circle cx="186" cy="231" r="6"></circle>
+                    <circle cx="243" cy="184" r="7"></circle>
+                    <circle cx="298" cy="213" r="6"></circle>
+                </g>
+                <g transform="rotate(-7 182 160)">
+                    <rect x="113" y="93" width="138" height="138" rx="29" fill="#141936" fill-opacity=".72" stroke="#d7d4ff" stroke-opacity=".32"></rect>
+                    <rect x="122" y="102" width="120" height="120" rx="23" fill="url(#about-panel-gradient)" stroke="#fff" stroke-opacity=".15"></rect>
+                    <path d="M151 143h22l10 11 15-17h19m-66 44h22l10-11 15 13h19" fill="none" stroke="url(#about-line-gradient)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"></path>
+                    <circle cx="183" cy="154" r="6" fill="#fff"></circle>
+                    <circle cx="198" cy="137" r="5" fill="#6bd8e6"></circle>
+                    <circle cx="183" cy="181" r="5" fill="#a99bff"></circle>
+                    <text x="182" y="205" fill="#d2d3f4" font-size="7" font-weight="700" letter-spacing="1.6" text-anchor="middle">LEARN WITH PURPOSE</text>
+                </g>
+            </svg>
+        </div>
+    </section>
+
+    <section class="about-pillars" aria-label="HazAI'nin yaklaşımı">
+        <article class="about-pillar about-pillar-story">
+            <span class="about-pillar-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M5 5h14v14H5z" stroke="currentColor" stroke-width="1.7"></path>
+                    <path d="M8 9h8M8 12h5m-5 3h7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path>
+                </svg>
+            </span>
+            <p class="section-kicker">Hikâyemiz</p>
+            <h2>Merak, sağlam bir temelle başlar.</h2>
+            <p>HazAI; yapay zekâ, makine öğrenmesi ve üretken sistemleri başlangıç seviyesindeki herkes için anlaşılır kılma fikriyle doğdu.</p>
+        </article>
+        <article class="about-pillar about-pillar-purpose">
+            <span class="about-pillar-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M12 3.5 19 7v5c0 4.1-2.7 7.1-7 8.5C7.7 19.1 5 16.1 5 12V7l7-3.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"></path>
+                    <path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+            </span>
+            <p class="section-kicker">Amacımız</p>
+            <h2>Bilgiyi bilinçli kullanıma dönüştür.</h2>
+            <p>Yapay zekâyı yalnızca kullanmayı değil; nasıl çalıştığını sorgulamayı, çıktıları doğrulamayı ve sorumlu davranmayı destekle.</p>
+        </article>
+        <article class="about-pillar about-pillar-learning">
+            <span class="about-pillar-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M4.5 6.5h15m-15 5h11m-11 5h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+                    <path d="m16.5 15.5 2 2 3.5-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+            </span>
+            <p class="section-kicker">Öğrenme yaklaşımı</p>
+            <h2>Adım adım, örneklerle ilerle.</h2>
+            <p>Kısa açıklamalar ve konuya özgü bilgilerle yeni kavramları bağlantıları içinde keşfet; kendi hızında öğren.</p>
+        </article>
+        <article class="about-pillar about-pillar-audience">
+            <span class="about-pillar-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                    <circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="1.7"></circle>
+                    <path d="M3.5 19c.6-3 2.4-4.5 5.5-4.5s4.9 1.5 5.5 4.5m2-12a3 3 0 0 1 0 5.8m1 2c2 .5 3.2 1.9 3.5 4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path>
+                </svg>
+            </span>
+            <p class="section-kicker">Hedef kitle</p>
+            <h2>Öğrenmeye açık herkes için.</h2>
+            <p>Öğrenciler, yapay zekâyı merak edenler ve bu alana ilk adımını atan kullanıcılar için erişilebilir bir rehber.</p>
+        </article>
+    </section>
+
+    <section class="about-mission-vision" aria-label="Misyon ve vizyon">
+        <article>
+            <p class="section-kicker">Misyonumuz</p>
+            <h2>Yapay zekâ bilgisini herkes için erişilebilir kılmak.</h2>
+            <p>Karmaşık konuları anlaşılır rehberlere dönüştürerek öğrenenlerin teknolojiyi sorgulamasına, denemesine ve güvenle kullanmasına destek oluyoruz.</p>
+        </article>
+        <article>
+            <p class="section-kicker">Vizyonumuz</p>
+            <h2>Bilinçli üretimin ve öğrenmenin buluşma noktası.</h2>
+            <p>Güncel, paylaşılabilir ve anlaşılır bir öğrenme kütüphanesiyle yapay zekâ okuryazarlığını günlük yaşamın doğal bir parçası haline getirmeyi hedefliyoruz.</p>
+        </article>
+    </section>
+
+    <section class="goals-section" aria-labelledby="goals-title">
+        <div class="section-heading">
+            <div>
+                <p class="section-kicker">Öğrenme hedefleri</p>
+                <h2 id="goals-title">Bilgiden bilinçli kullanıma</h2>
+            </div>
+            <p>HazAI ile yapay zekâyı tanı, sorgula ve günlük yaşamında daha bilinçli kullan.</p>
+        </div>
+        <div class="goal-list">
+            <article class="goal-item">
+                <span>01</span>
+                <div><h3>Temel kavramları kavra</h3><p>Yapay zekâ ve makine öğrenmesinin nasıl çalıştığına dair başlangıç bilgisi edin.</p></div>
+            </article>
+            <article class="goal-item">
+                <span>02</span>
+                <div><h3>Üretken araçları tanı</h3><p>İstem yazımı ve üretken yapay zekâ araçlarının kullanım alanlarını keşfet.</p></div>
+            </article>
+            <article class="goal-item">
+                <span>03</span>
+                <div><h3>Sorumlu kararlar ver</h3><p>Çıktıları sorgula, bilgiyi doğrula ve gizliliği gözeterek hareket et.</p></div>
+            </article>
+        </div>
+    </section>
+
+    <section class="about-benefits" aria-labelledby="benefits-title">
+        <div>
+            <p class="section-kicker">HazAI ile öğren</p>
+            <h2 id="benefits-title">Sağlam bir başlangıç için ihtiyacın olan her şey.</h2>
+        </div>
+        <ul>
+            <li><span aria-hidden="true">✓</span> Açık ve anlaşılır konu anlatımları</li>
+            <li><span aria-hidden="true">✓</span> Temelden başlayıp kendi hızında ilerleme</li>
+            <li><span aria-hidden="true">✓</span> Sorumlu kullanım ve bilgiyi doğrulama odağı</li>
+            <li><span aria-hidden="true">✓</span> Öğrenme kütüphanesine katkıda bulunma olanağı</li>
+        </ul>
+    </section>
+
+    <section class="about-future" aria-labelledby="future-title">
+        <div class="about-future-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+                <path d="m12 3 2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2L12 3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path>
+                <circle cx="19" cy="5" r="1" fill="currentColor"></circle>
+            </svg>
+        </div>
+        <p class="section-kicker">Gelecek hedefimiz</p>
+        <h2 id="future-title">Öğrenme kütüphanesini birlikte büyütmek.</h2>
+        <p>HazAI'nin hedefi, yapay zekâ konularındaki rehberleri güncel ve anlaşılır içeriklerle genişletmek; öğrenme yolculuğunu herkes için daha erişilebilir kılmak.</p>
+    </section>
+
+    <section class="about-cta" aria-labelledby="about-cta-title">
+        <div>
+            <p class="section-kicker">İlk adımını at</p>
+            <h2 id="about-cta-title">Öğrenme yolculuğun HazAI'de başlıyor.</h2>
+        </div>
+        <a class="button button-primary" href="{{ url_for('contents_page') }}">Öğrenme Merkezi'ni keşfet <span aria-hidden="true">→</span></a>
+    </section>
+{% endblock %}

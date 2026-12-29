@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="hazal-icon-title">
+  <title id="hazal-icon-title">HazAI</title>
+  <defs>
+    <linearGradient id="hazal-icon-network" x1="18" y1="48" x2="50" y2="14" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7051E8"/>
+      <stop offset="1" stop-color="#3978F6"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="19" fill="#171B3A"/>
+  <g transform="translate(8 8)" fill="none" stroke="url(#hazal-icon-network)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 9v38M12 28h19M31 9v38" stroke-width="4"/>
+    <path d="M31 15h11M31 41h11" stroke-width="2.8"/>
+  </g>
+  <circle cx="50" cy="23" r="3.6" fill="#7051E8" stroke="#fff" stroke-width="1.5"/>
+  <circle cx="50" cy="49" r="3.6" fill="#3978F6" stroke="#fff" stroke-width="1.5"/>
+  <circle cx="39" cy="36" r="3.2" fill="#fff" stroke="#7051E8" stroke-width="1.5"/>
+</svg>

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Şifremi Unuttum – HazAI{% endblock %}
+
+{% block content %}
+<section class="auth-layout auth-layout-compact" aria-labelledby="auth-title">
+    <div class="auth-intro">
+        <a class="auth-brand" href="{{ url_for('home') }}">
+            <img src="{{ url_for('static', filename='hazal-logo.svg') }}" alt="HazAI">
+        </a>
+        <p class="section-kicker">Hesabına yeniden eriş</p>
+        <h1>Öğrenme yolculuğuna <span>devam et.</span></h1>
+        <p class="auth-intro-copy">E-posta gönderimi yapılandırılmışsa, hesabına bağlı sıfırlama bağlantısı e-posta adresine iletilir.</p>
+        <div class="auth-visual" aria-hidden="true">
+            <img src="{{ url_for('static', filename='library-network.svg') }}" alt="">
+            <span>GÜVENLİ HESAP ERİŞİMİ</span>
+        </div>
+    </div>
+
+    <div class="auth-panel">
+        <div class="auth-panel-heading">
+            <p class="section-kicker">ŞİFRE YENİLEME</p>
+            <h2 id="auth-title">Şifremi unuttum</h2>
+            <p>E-posta adresini gir; sıfırlama talebini kontrol edelim.</p>
+        </div>
+        {% if error %}<p class="form-message form-message-error" role="alert">{{ error }}</p>{% endif %}
+        {% if success %}<p class="form-message form-message-success" role="status">{{ success }}</p>{% endif %}
+        <form class="auth-form" method="post" action="{{ url_for('forgot_password_page') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div class="form-field">
+                <label for="email">E-posta adresi</label>
+                <input class="form-control" id="email" name="email" type="email" value="{{ email|default('') }}" autocomplete="email" maxlength="254" placeholder="ornek@eposta.com" required>
+            </div>
+            <button class="button button-primary auth-submit" type="submit">Sıfırlama talebi gönder <span aria-hidden="true">→</span></button>
+        </form>
+        <p class="auth-switch"><a href="{{ url_for('login_page') }}">← Giriş sayfasına dön</a></p>
+    </div>
+</section>
+{% endblock %}

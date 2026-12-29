@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 250" fill="none">
+  <defs>
+    <linearGradient id="paper" x1="66" y1="32" x2="311" y2="218" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff"/>
+      <stop offset="1" stop-color="#F4F2FF"/>
+    </linearGradient>
+    <linearGradient id="pen" x1="266" y1="65" x2="335" y2="178" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8069EF"/>
+      <stop offset="1" stop-color="#3978F6"/>
+    </linearGradient>
+    <linearGradient id="spark" x1="95" y1="52" x2="153" y2="111" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7051E8"/>
+      <stop offset="1" stop-color="#3978F6"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="208" cy="211" rx="146" ry="17" fill="#252B4C" fill-opacity=".08"/>
+  <rect x="62" y="28" width="227" height="177" rx="25" fill="url(#paper)" stroke="#E4E0FF" stroke-width="2"/>
+  <rect x="80" y="47" width="42" height="42" rx="13" fill="#F0EDFF"/>
+  <path d="M93 58h16m-16 9h12m-12 9h17" stroke="#7051E8" stroke-linecap="round" stroke-width="3"/>
+  <rect x="136" y="54" width="107" height="8" rx="4" fill="#252B4C" fill-opacity=".78"/>
+  <rect x="136" y="70" width="75" height="6" rx="3" fill="#A2A8BD"/>
+  <rect x="80" y="106" width="185" height="7" rx="3.5" fill="#D9DCE8"/>
+  <rect x="80" y="122" width="160" height="7" rx="3.5" fill="#D9DCE8"/>
+  <rect x="80" y="138" width="177" height="7" rx="3.5" fill="#D9DCE8"/>
+  <rect x="80" y="161" width="88" height="25" rx="9" fill="#F0EDFF"/>
+  <circle cx="94" cy="173.5" r="4" fill="#7051E8"/>
+  <rect x="104" y="170" width="52" height="7" rx="3.5" fill="#9A8AE8"/>
+  <g transform="rotate(18 303 123)">
+    <rect x="283" y="50" width="34" height="132" rx="15" fill="url(#pen)"/>
+    <path d="m283 157 34 0-17 32-17-32Z" fill="#252B4C"/>
+    <path d="M300 176v12" stroke="#fff" stroke-linecap="round" stroke-width="2"/>
+    <rect x="283" y="58" width="34" height="12" rx="6" fill="#fff" fill-opacity=".34"/>
+  </g>
+  <path d="m346 43 5 13 13 5-13 5-5 13-5-13-13-5 13-5 5-13Z" fill="url(#spark)"/>
+  <circle cx="348" cy="119" r="7" fill="#E8F5FF" stroke="#3978F6" stroke-width="3"/>
+  <circle cx="73" cy="17" r="5" fill="#A99BFF"/>
+  <circle cx="329" cy="205" r="4" fill="#6BCFDC"/>
+</svg>

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080d25">
+    <title>{% block title %}HazAI – Yapay Zekâ Öğrenme Rehberi{% endblock %}</title>
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='hazal-icon.svg') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="{{ url_for('home') }}" aria-label="HazAI ana sayfa">
+                <img class="brand-logo" src="{{ url_for('static', filename='hazal-logo.svg') }}" alt="HazAI">
+                <span class="brand-divider" aria-hidden="true"></span>
+                <span class="brand-label" aria-hidden="true">AI LEARNING</span>
+            </a>
+
+            <button class="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false">
+                <span>Menü</span>
+                <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+                    <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path>
+                </svg>
+            </button>
+            <nav class="site-navigation" id="site-navigation" aria-label="Ana menü">
+                    <a class="nav-link" href="{{ url_for('home') }}"{% if request.endpoint == "home" %} aria-current="page"{% endif %}>Ana Sayfa</a>
+                    <a class="nav-link" href="{{ url_for('contents_page') }}"{% if request.endpoint == "contents_page" %} aria-current="page"{% endif %}>Öğrenme Merkezi</a>
+                    <a class="nav-link" href="{{ url_for('add_content_page') }}"{% if request.endpoint == "add_content_page" %} aria-current="page"{% endif %}>İçerik Oluştur</a>
+                    <a class="nav-link" href="{{ url_for('about_page') }}"{% if request.endpoint == "about_page" %} aria-current="page"{% endif %}>Hakkımızda</a>
+            </nav>
+            <div class="nav-utilities" aria-label="Platform araçları">
+                <button class="nav-utility-icon search-toggle" type="button" aria-label="İçeriklerde ara" aria-controls="search-popover" aria-expanded="false" data-api-url="{{ url_for('get_contents') }}" data-library-url="{{ url_for('contents_page') }}" title="Ara">
+                    <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+                        <circle cx="10.8" cy="10.8" r="6.3" fill="none" stroke="currentColor" stroke-width="1.7"></circle>
+                        <path d="m15.5 15.5 4.2 4.2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"></path>
+                    </svg>
+                </button>
+                <button class="nav-utility-icon notification-toggle" type="button" aria-label="Bildirimler" aria-controls="notification-popover" aria-expanded="false" title="Bildirimler">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M18 9a6 6 0 0 0-12 0c0 7-2.5 7-2.5 9h17C20.5 16 18 16 18 9Zm-8 12h4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"></path>
+                    </svg>
+                </button>
+                <button class="nav-utility-icon nav-profile-icon profile-toggle" type="button" aria-label="{% if g.user %}{{ g.user['first_name'] }} {{ g.user['last_name'] }} profili{% else %}Profil menüsü{% endif %}" aria-controls="profile-popover" aria-expanded="false" title="Profil">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="8" r="3.3" fill="none" stroke="currentColor" stroke-width="1.7"></circle>
+                        <path d="M5.5 20a6.5 6.5 0 0 1 13 0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"></path>
+                    </svg>
+                    {% if g.user %}<span class="nav-user-name">{{ g.user["first_name"] }}</span>{% endif %}
+                </button>
+
+                <section class="nav-popover nav-search-popover" id="search-popover" aria-labelledby="search-popover-title" hidden>
+                    <div class="nav-popover-heading">
+                        <div>
+                            <span class="section-kicker">HazAI kütüphanesi</span>
+                            <h2 id="search-popover-title">İçerik ara</h2>
+                        </div>
+                        <button class="popover-close" type="button" aria-label="Aramayı kapat">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <label class="sr-only" for="nav-content-search">Eğitim içeriklerinde ara</label>
+                    <input class="nav-search-input" id="nav-content-search" type="search" autocomplete="off" placeholder="Konu, kavram veya beceri ara…">
+                    <div class="nav-search-results" id="nav-search-results" role="list" aria-live="polite">
+                        <p class="nav-search-hint">İçerik başlığı veya konusuyla aramaya başla.</p>
+                    </div>
+                    <a class="nav-popover-footer-link" href="{{ url_for('contents_page') }}">Tüm içerikleri gör <span aria-hidden="true">→</span></a>
+                </section>
+
+                <section class="nav-popover nav-notification-popover" id="notification-popover" aria-labelledby="notification-popover-title" hidden>
+                    <div class="nav-popover-heading">
+                        <div>
+                            <span class="section-kicker">Güncellemeler</span>
+                            <h2 id="notification-popover-title">Bildirimler</h2>
+                        </div>
+                        <button class="popover-close" type="button" aria-label="Bildirim panelini kapat">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <p class="popover-empty">Henüz bildiriminiz bulunmuyor.</p>
+                </section>
+
+                <section class="nav-popover nav-profile-popover" id="profile-popover" aria-labelledby="profile-popover-title" hidden>
+                    <div class="nav-popover-heading">
+                        <div>
+                            <span class="section-kicker">{% if g.user %}Hesabım{% else %}HazAI hesabı{% endif %}</span>
+                            <h2 id="profile-popover-title">Profil</h2>
+                        </div>
+                        <button class="popover-close" type="button" aria-label="Profil menüsünü kapat">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    {% if g.user %}
+                    <p class="profile-summary">
+                        <strong>{{ g.user["first_name"] }} {{ g.user["last_name"] }}</strong>
+                        <span>{{ g.user["email"] }}</span>
+                    </p>
+                    <nav class="profile-links" aria-label="Mevcut sayfalar">
+                        <a href="{{ url_for('profile_page') }}">Profilim <span aria-hidden="true">→</span></a>
+                        <a href="{{ url_for('account_settings_page') }}">Hesap ayarları <span aria-hidden="true">→</span></a>
+                    </nav>
+                    <form class="profile-logout-form" method="post" action="{{ url_for('logout_page') }}">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button class="profile-logout-button" type="submit">Çıkış yap</button>
+                    </form>
+                    {% else %}
+                    <p class="profile-unavailable">Öğrenme yolculuğuna devam etmek için giriş yap veya yeni bir hesap oluştur.</p>
+                    <nav class="profile-links" aria-label="Hesap seçenekleri">
+                        <a href="{{ url_for('login_page') }}">Giriş Yap <span aria-hidden="true">→</span></a>
+                        <a href="{{ url_for('register_page') }}">Kayıt Ol <span aria-hidden="true">→</span></a>
+                    </nav>
+                    {% endif %}
+                </section>
+            </div>
+        </div>
+    </header>
+
+    <main class="site-main{% if request.endpoint == 'home' %} home-main{% endif %}">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand-block">
+                <a class="brand footer-brand" href="{{ url_for('home') }}" aria-label="HazAI ana sayfa">
+                    <img class="brand-logo" src="{{ url_for('static', filename='hazal-logo.svg') }}" alt="HazAI">
+                </a>
+                <p>Yapay zekâyı anlamak, bilinçli kullanmanın ilk adımı.</p>
+            </div>
+            <nav class="footer-nav" aria-label="Alt menü">
+                <a href="{{ url_for('home') }}">Ana Sayfa</a>
+                <a href="{{ url_for('contents_page') }}">Öğrenme Merkezi</a>
+                <a href="{{ url_for('add_content_page') }}">İçerik Oluştur</a>
+                <a href="{{ url_for('about_page') }}">Hakkımızda</a>
+            </nav>
+        </div>
+        <div class="footer-bottom">
+            <span>© HazAI. Tüm hakları saklıdır.</span>
+            <span>HazAI · Yapay Zekâ Öğrenme Rehberi</span>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</body>
+</html>
