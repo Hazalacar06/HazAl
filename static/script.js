@@ -45,6 +45,7 @@
     const navSearchInput = document.querySelector("#nav-content-search");
     const navSearchResults = document.querySelector("#nav-search-results");
     let searchItems = null;
+    let searchItemsPromise = null;
     let isLoadingSearchItems = false;
     let lastOpenToggle = null;
 
@@ -73,6 +74,41 @@
         paragraph.className = className;
         paragraph.textContent = message;
         navSearchResults.replaceChildren(paragraph);
+    }
+
+    function loadSearchItems() {
+        if (!searchItemsPromise) {
+            searchItemsPromise = (async () => {
+                const response = await fetch(
+                    searchToggle?.dataset.apiUrl || "/api/icerikler",
+                    { headers: { Accept: "application/json" } }
+                );
+                if (!response.ok) {
+                    throw new Error(
+                        `İçerik isteği başarısız oldu (${response.status}).`
+                    );
+                }
+
+                const contents = await response.json();
+                if (
+                    !Array.isArray(contents) ||
+                    contents.some((item) =>
+                        !Number.isInteger(item?.id) ||
+                        typeof item.title !== "string" ||
+                        typeof item.description !== "string" ||
+                        typeof item.info !== "string"
+                    )
+                ) {
+                    throw new Error("Arama için geçerli bir içerik listesi alınamadı.");
+                }
+                return contents;
+            })();
+        }
+
+        return searchItemsPromise.catch((error) => {
+            searchItemsPromise = null;
+            throw error;
+        });
     }
 
     function renderNavSearchResults() {
@@ -129,27 +165,7 @@
         isLoadingSearchItems = true;
         showSearchMessage("İçerikler yükleniyor…");
         try {
-            const response = await fetch(searchToggle.dataset.apiUrl, {
-                headers: { Accept: "application/json" },
-            });
-            if (!response.ok) {
-                throw new Error(`İçerik arama isteği başarısız oldu (${response.status}).`);
-            }
-
-            const contents = await response.json();
-            if (
-                !Array.isArray(contents) ||
-                contents.some((item) =>
-                    !Number.isInteger(item?.id) ||
-                    typeof item.title !== "string" ||
-                    typeof item.description !== "string" ||
-                    typeof item.info !== "string"
-                )
-            ) {
-                throw new Error("Arama için geçerli bir içerik listesi alınamadı.");
-            }
-
-            searchItems = contents;
+            searchItems = await loadSearchItems();
             renderNavSearchResults();
         } catch (error) {
             console.error("Navbar içerik araması yüklenemedi:", error);
@@ -320,11 +336,7 @@
         }
 
         for (const entry of cardEntries) {
-            const searchableText = [
-                entry.title,
-                entry.description,
-                entry.info,
-            ].join(" ").toLocaleLowerCase("tr-TR");
+            const searchableText = entry.title.toLocaleLowerCase("tr-TR");
             const matchesQuery = query === "" || searchableText.includes(query);
             const matchesCategory =
                 selectedCategory === "all" ||
@@ -381,22 +393,15 @@
 
     async function loadContents() {
         try {
-            const response = await fetch("/api/icerikler", {
-                headers: { Accept: "application/json" },
-            });
-            if (!response.ok) {
-                throw new Error(`İçerik isteği başarısız oldu (${response.status}).`);
-            }
-
-            const contents = await response.json();
+            const contents = await loadSearchItems();
             if (
-                !Array.isArray(contents) ||
                 contents.length !== cardEntries.length ||
-                contents.some((content) => typeof content?.title !== "string")
+                contents.some((content) => typeof content.title !== "string")
             ) {
                 throw new Error("Sunucudan geçerli bir içerik listesi alınamadı.");
             }
 
+            searchItems = contents;
             contents.forEach((content, index) => {
                 cardEntries[index].title = content.title;
                 cardEntries[index].description = content.description;
