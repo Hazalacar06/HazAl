@@ -100,6 +100,13 @@ def create_app(test_config=None):
         total_contents = db.execute(
             "SELECT COUNT(*) FROM icerikler"
         ).fetchone()[0]
+        content_titles = db.execute(
+            "SELECT title FROM icerikler"
+        ).fetchall()
+        total_categories = len({
+            categorize_content_title(content["title"])
+            for content in content_titles
+        })
         featured_contents = db.execute(
             "SELECT id, title, description, info, created_at "
             "FROM icerikler ORDER BY id DESC LIMIT 3"
@@ -114,6 +121,7 @@ def create_app(test_config=None):
         return render_template(
             "index.html",
             total_contents=total_contents,
+            total_categories=total_categories,
             featured_contents=featured_contents,
         )
 
