@@ -16,6 +16,8 @@ Her kayıtta promptun amacı, erişilebilen yanıt özeti, uygulama/kullanıcı 
 
 **Kullanım tarihi:** 2026-12-29 (16:42 UTC civarı)
 
+**Kullanılan araç:** GitHub Copilot (Copilot SDK in VS Code; araç bilgisi belge genelindeki kayıttan alınmıştır, bu prompta özel araç izi yoktur).
+
 **Promptun tam metni:**
 
 ```text
@@ -28,11 +30,15 @@ logoyu daha değişik profesyonel yap
 
 **Uygulama ve kullanıcı kararı:** Erişilebilir kayıtta logo güncellemesi sırasında sunucunun kapatıldığı belirtiliyor; hangi logo değişikliğinin yapıldığı veya önerinin kullanıcı tarafından kabul, değiştirilme ya da reddedilme durumu doğrulanamıyor.
 
+**Karar durumu:** Doğrulanamıyor — erişilebilir kayıtta kabul, ret veya değiştirme kararı yok.
+
 **Karar gerekçesi:** **[Eksik — kullanıcı kararı ve gerekçesi erişilebilir geçmişte kayıtlı değil.]**
 
 ### Prompt 2 — Üst navigasyon menüsü
 
 **Kullanım tarihi:** 2026-12-29 (16:55 UTC civarı)
+
+**Kullanılan araç:** GitHub Copilot (Copilot SDK in VS Code; araç bilgisi belge genelindeki kayıttan alınmıştır, bu prompta özel araç izi yoktur).
 
 **Promptun tam metni:**
 
@@ -109,11 +115,15 @@ Hedefim HazAl'ın profesyonel bir yapay zekâ eğitim platformu gibi görünmesi
 
 **Uygulama ve kullanıcı kararı:** Erişilebilir kayıtta güncelleme sırasında sunucunun durduğu belirtiliyor; istenen menü ve görünüm değişikliklerinin hangi bölümünün uygulandığı veya kullanıcı tarafından kabul, değiştirilme ya da reddedilme durumu doğrulanamıyor.
 
+**Karar durumu:** Doğrulanamıyor — erişilebilir kayıtta kabul, ret veya değiştirme kararı yok.
+
 **Karar gerekçesi:** **[Eksik — kullanıcı kararı ve gerekçesi erişilebilir geçmişte kayıtlı değil.]**
 
 ### Prompt 3 — Arayüzü modernleştirme ve görseller
 
 **Kullanım tarihi:** 2026-12-29 (17:45 UTC civarı)
+
+**Kullanılan araç:** GitHub Copilot (Copilot SDK in VS Code; araç bilgisi belge genelindeki kayıttan alınmıştır, bu prompta özel araç izi yoktur).
 
 **Promptun tam metni:**
 
@@ -127,11 +137,15 @@ web sitesinin arayüzünü daha modern hale getir görseller ekle
 
 **Uygulama ve kullanıcı kararı:** Erişilebilir kayıtta sunucunun çalıştığı ve bir SVG isteğinin başarılı olduğu belirtiliyor; arayüz/görsel değişikliklerinin ayrıntısı ve kullanıcının kabul, değiştirilme ya da ret kararı doğrulanamıyor.
 
+**Karar durumu:** Doğrulanamıyor — erişilebilir kayıtta kabul, ret veya değiştirme kararı yok.
+
 **Karar gerekçesi:** **[Eksik — kullanıcı kararı ve gerekçesi erişilebilir geçmişte kayıtlı değil.]**
 
 ### Prompt 4 — Ana sayfa görselinin ölçeklenmesi
 
 **Kullanım tarihi:** 2026-12-29 (17:52 UTC civarı)
+
+**Kullanılan araç:** GitHub Copilot (Copilot SDK in VS Code; araç bilgisi belge genelindeki kayıttan alınmıştır, bu prompta özel araç izi yoktur).
 
 **Promptun tam metni:**
 
@@ -145,11 +159,15 @@ anasayfadaki görseli tüm sayfaya sığdır
 
 **Uygulama ve kullanıcı kararı:** Yanıt özeti `static/style.css` içinde ölçekleme değişikliğinin yapıldığını bildiriyor. Kullanıcının bu sonucu kabul ettiği, değiştirdiği veya reddettiği açıkça kaydedilmemiş.
 
+**Karar durumu:** Doğrulanamıyor — erişilebilir kayıtta kabul, ret veya değiştirme kararı yok.
+
 **Karar gerekçesi:** **[Eksik — kullanıcı kararı ve gerekçesi erişilebilir geçmişte kayıtlı değil.]**
 
 ### Prompt 5 — İçerik aramasını düzeltme
 
 **Kullanım tarihi:** 2026-12-29 (19:53 UTC)
+
+**Kullanılan araç:** GitHub Copilot (Copilot SDK in VS Code; araç bilgisi belge genelindeki kayıttan alınmıştır, bu prompta özel araç izi yoktur).
 
 **Promptun tam metni:**
 
@@ -180,6 +198,8 @@ Yaptığın değişiklikleri açıkla ve ilgili testleri çalıştır.
 **Alınan yanıtın özeti:** `static/script.js` içindeki kütüphane araması yalnızca başlığı arayacak şekilde değiştirildi; Türkçe yerel harf dönüşümü ve mevcut filtreleme akışı korundu. Altı Python testi, JavaScript sözdizimi kontrolü ve gerçek `updateResults` fonksiyonuyla yapılan arama davranışı kontrolleri geçti.
 
 **Uygulama ve kullanıcı kararı:** İstenen arama değişiklikleri uygulandı ve sonraki tarayıcı testlerinde arama davranışı doğrulandı. Kullanıcının sonucu ayrıca kabul, değiştirme veya reddetme kararı erişilebilir geçmişte kayıtlı değil.
+
+**Karar durumu:** Doğrulanamıyor — erişilebilir kayıtta kabul, ret veya değiştirme kararı yok.
 
 **Karar gerekçesi:** **[Eksik — kullanıcı kararı ve gerekçesi erişilebilir geçmişte kayıtlı değil.]**
 
@@ -218,3 +238,11 @@ for (const entry of cardEntries) {
 ```
 
 `trim()` sorgunun başındaki ve sonundaki boşlukları kaldırır; bu nedenle boş veya yalnızca boşluk içeren sorgu arama filtresini etkisiz bırakır. `toLocaleLowerCase("tr-TR")`, Türkçe büyük/küçük harf dönüşümünü kullanır. Aranabilir metin yalnızca `entry.title` olduğundan açıklama ve bilgi alanları eşleşmeye katılmaz. Son kart görünürlüğü hem sorgunun hem seçili kategorinin eşleşmesine bağlıdır; iki koşul da sağlanmalıdır.
+
+## BPR201 şartname kontrol özeti
+
+- **Prompt sayısı:** Beş prompt kaydı bulunuyor; en az beş prompt koşulu karşılanıyor.
+- **Tarih, amaç, tam metin ve yanıt özeti:** Beş kaydın her birinde belirtilmiş. İlk dört kayıt için saat yaklaşık olarak verilmiş; beşinci için kayıtlı saat mevcut.
+- **Kullanılan araç:** Her prompta araç alanı eklendi. Araç adı yalnızca belgenin genel kaydından alınabiliyor; prompt başına bağımsız kullanım izi mevcut değil.
+- **Öneri kararı ve gerekçesi:** Her promptta karar durumu açıkça “doğrulanamıyor” olarak işaretlendi. Erişilebilir geçmişte kabul/ret/değiştirme kararı ve gerekçesi bulunmadığı için bu bilgiler tamamlanmış sayılmaz; kullanıcı/oturum sahibi doğrulanmış bilgiyi eklemelidir.
+- **Kod açıklamaları ve parçalar:** `static/script.js` için bir `input` event listener açıklaması ve bir arama filtreleme koşulu açıklaması, gerçek kod parçalarıyla birlikte bulunuyor.
