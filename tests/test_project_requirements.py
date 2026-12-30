@@ -131,6 +131,38 @@ class ProjectRequirementTests(unittest.TestCase):
         finally:
             page.close()
 
+    def test_nav_search_matches_only_titles_with_turkish_casefolding(self):
+        page = self.open_page("/")
+        try:
+            page.locator(".search-toggle").click()
+            page.wait_for_selector("#nav-search-results .nav-search-result")
+            nav_search = page.locator("#nav-content-search")
+
+            nav_search.fill("   İÇERİK eşleşme QA   ")
+            self.assertEqual(
+                page.locator("#nav-search-results .nav-search-result").count(),
+                1,
+            )
+
+            nav_search.fill("AçıklamaYalnızca-20261229")
+            self.assertEqual(
+                page.locator("#nav-search-results .nav-search-result").count(),
+                0,
+            )
+            nav_search.fill("BilgiYalnızca-20261229")
+            self.assertEqual(
+                page.locator("#nav-search-results .nav-search-result").count(),
+                0,
+            )
+
+            nav_search.fill("   ")
+            self.assertEqual(
+                page.locator("#nav-search-results .nav-search-result").count(),
+                2,
+            )
+        finally:
+            page.close()
+
     def test_t2_search_ignores_case_and_outer_whitespace(self):
         page = self.open_page("/icerikler")
         try:

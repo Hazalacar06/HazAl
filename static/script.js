@@ -76,6 +76,12 @@
         navSearchResults.replaceChildren(paragraph);
     }
 
+    function normalizeSearchText(value) {
+        return String(value)
+            .normalize("NFKC")
+            .toLocaleLowerCase("tr-TR");
+    }
+
     function loadSearchItems() {
         if (!searchItemsPromise) {
             searchItemsPromise = (async () => {
@@ -116,14 +122,10 @@
             return;
         }
 
-        const query = navSearchInput.value.trim().toLocaleLowerCase("tr-TR");
+        const query = normalizeSearchText(navSearchInput.value.trim());
         const matches = searchItems.filter((item) => {
-            const searchableText = [
-                item.title,
-                item.description,
-                item.info,
-            ].join(" ").toLocaleLowerCase("tr-TR");
-            return query === "" || searchableText.includes(query);
+            return query === "" ||
+                normalizeSearchText(item.title).includes(query);
         });
         const visibleItems = (query ? matches : matches.slice().reverse()).slice(0, 6);
 
@@ -320,7 +322,7 @@
     }
 
     function updateResults() {
-        const query = searchInput.value.trim().toLocaleLowerCase("tr-TR");
+        const query = normalizeSearchText(searchInput.value.trim());
         let visibleCount = 0;
         const selectedButton = categoryButtons.find(
             (button) => button.dataset.category === selectedCategory
@@ -336,7 +338,7 @@
         }
 
         for (const entry of cardEntries) {
-            const searchableText = entry.title.toLocaleLowerCase("tr-TR");
+            const searchableText = normalizeSearchText(entry.title);
             const matchesQuery = query === "" || searchableText.includes(query);
             const matchesCategory =
                 selectedCategory === "all" ||
